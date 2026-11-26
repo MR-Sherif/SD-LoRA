@@ -20,6 +20,16 @@
 - **TOGA** — *Training-Only Heterogeneous Image-Patch-Text Graph Supervision for Advancing Few-Shot Learning Adapters*. Our **CVPR 2026** paper on training-only graph supervision for few-shot vision-language adaptation. [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Mohammad_Training-Only_Heterogeneous_Image-Patch-Text_Graph_Supervision_for_Advancing_Few-Shot_Learning_Adapters_CVPR_2026_paper.html) · [Code](https://github.com/MR-Sherif/TOGA)
 - **JPTA** — *Batch-Conditioned Semantic Anchors for Robust Transductive Adaptation of Vision-Language Models*. Our **NeurIPS 2026** paper on test-time adaptation of vision-language models. [Paper](https://arxiv.org/abs/2611.06993) · [Code](https://github.com/MR-Sherif/JPTA)
 
+## Method video
+
+A 104-second narrated visual walkthrough of SD-LoRA, covering dense image tokens, graph reasoning, prototype alignment, shared LoRA updates, and single-image inference. The graph teacher is used only during training.
+
+https://github.com/user-attachments/assets/a0782464-c781-46cb-bfa2-3f15c2addb68
+
+*Token layouts, graph weights, feature coordinates, and motion are schematic illustrations.*
+
+[Download MP4 (13.5 MB)](assets/sd-lora-overview.mp4?raw=1) · [English captions (SRT)](assets/sd-lora-overview.srt?raw=1)
+
 ## Abstract
 
 Few-shot adaptation of vision-language models needs to learn fine-grained visual distinctions from limited supervision while keeping inference efficient. Lightweight CLIP adapters usually work with global image embeddings, leaving token-level structure underused. SD-LoRA uses a relation-aware graph Transformer (RGT) over visual tokens and class-text features **during training**, then distills its structural signal into a LoRA-adapted CLIP backbone. Prototype Predictive Alignment connects graph-conditioned representations to support-derived class prototypes. At inference, the graph branch is removed; prediction uses CLIP-LoRA and a cache classifier.

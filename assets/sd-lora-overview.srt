@@ -1,0 +1,81 @@
+1
+00:00:00,350 --> 00:00:07,706
+SD-LoRA uses a graph teacher during training to help CLIP learn
+fine visual details from very few labelled examples.
+
+2
+00:00:10,350 --> 00:00:14,604
+First, training images become a dense grid of patch tokens.
+
+3
+00:00:14,614 --> 00:00:19,550
+Interpolated position embeddings let the teacher use a higher
+image resolution.
+
+4
+00:00:20,350 --> 00:00:28,131
+The graph connects neighbouring patches, links patches to a
+global image token, and connects visual tokens with class text.
+
+5
+00:00:28,141 --> 00:00:31,013
+Each relation carries different information.
+
+6
+00:00:32,350 --> 00:00:35,107
+Messages flow through these connections.
+
+7
+00:00:35,117 --> 00:00:40,418
+Relation-aware attention determines how each neighbour
+contributes to an updated token.
+
+8
+00:00:41,350 --> 00:00:44,430
+Learned scores select informative patches.
+
+9
+00:00:44,440 --> 00:00:49,287
+These combine with the updated global token to form the teacher
+representation.
+
+10
+00:00:50,350 --> 00:00:57,900
+Alongside this, labelled support images define a prototype for
+each class: the normalised mean of their image features.
+
+11
+00:01:00,350 --> 00:01:08,293
+Prototype Predictive Alignment teaches the graph representation
+to match the true class prototype, encouraging class-level
+structure.
+
+12
+00:01:10,350 --> 00:01:13,485
+Teacher and student share the LoRA adapters.
+
+13
+00:01:13,495 --> 00:01:19,872
+Structural losses update these same deployable weights,
+transferring knowledge through shared-backbone training.
+
+14
+00:01:22,350 --> 00:01:26,456
+After training, remove the graph teacher and prototype head.
+
+15
+00:01:26,466 --> 00:01:28,743
+Keep the learned LoRA adapters.
+
+16
+00:01:30,350 --> 00:01:34,113
+At inference, each image needs one CLIP-LoRA pass.
+
+17
+00:01:34,123 --> 00:01:38,628
+Text similarity and support-cache scores combine for the
+prediction.
+
+18
+00:01:38,638 --> 00:01:41,369
+The structural reasoning stays in training.
